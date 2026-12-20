@@ -7,5 +7,27 @@ sitemap: true
 <p>Chọn bài nhập môn nếu mới học. Nếu đã biết luật, thử một thế cờ rồi xem ván dài để nhận ra đòn chiến thuật được chuẩn bị từ đâu.</p>
 <section class="extra-card"><h2>Học cờ vua từ số 0</h2><p>Cách xếp bàn, đi và ăn quân, phân biệt chiếu bí với hòa hết nước. Bài học dài 2 phút 51 giây.</p>
 <figure><iframe src="https://www.youtube-nocookie.com/embed/Y-i55h9C43o" title="Học cờ vua từ số 0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/shorts/Y-i55h9C43o">Mở bài học trên YouTube</a></figcaption></figure></section>
-<section class="extra-card"><h2>Ván cờ lịch sử trọn vẹn</h2><p>Tuyển tập dành cho người muốn xem từ khai cuộc tới lúc ván kết thúc.</p><a href="https://www.youtube.com/playlist?list=PLYrj7U4XEstU">Mở playlist ván dài</a></section>
+<section id="video-dai" aria-labelledby="video-dai-title">
+<h2 id="video-dai-title">Thư viện video dài</h2>
+<p>Chọn một ván để xem ngay trên trang. Những tập chưa công khai trên YouTube không xuất hiện thành ô trống.</p>
+<style>
+.long-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px}.long-card{margin:0;display:flex;flex-direction:column}.long-card h3{font-family:Georgia,serif;font-size:1.25rem;line-height:1.22;margin:8px 0 11px}.long-card img,.long-card iframe{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:0;border-radius:9px;background:#091d13}.long-card button{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;position:relative;border-radius:9px}.long-card button:hover span,.long-card button:focus-visible span{background:#eff9c9}.long-card button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:999px;color:#13281d;background:#d2eb9b;padding:7px 15px;font:700 .92rem system-ui;box-shadow:0 4px 15px #0009;white-space:nowrap}.long-card>a{margin-top:auto}.series-player summary{cursor:pointer;color:#d2eb9b;font-weight:750}.series-player iframe{width:100%;aspect-ratio:16/9;margin-top:12px}
+</style>
+<div class="long-grid">
+{% for video in site.data.long_videos %}
+<article class="extra-card long-card">
+<div class="long-screen"><button type="button" data-video="{{ video.id | escape }}" aria-label="Phát: {{ video.title | escape }}"><img src="https://i.ytimg.com/vi/{{ video.id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span aria-hidden="true">▶ Xem ván cờ</span></button></div>
+<h3>{{ video.title | escape }}</h3><a href="https://www.youtube.com/watch?v={{ video.id | escape }}">Mở trên YouTube ↗</a>
+</article>
+{% endfor %}
+</div>
+<section class="extra-card"><h3>Playlist ván cờ lịch sử trọn vẹn</h3><p>Nội dung trong playlist do YouTube cập nhật. Các tập đã công khai và cho phép nhúng sẽ phát được tại đây.</p><details class="series-player"><summary>Mở trình phát playlist</summary><div class="series-screen"></div></details><p><a href="https://www.youtube.com/playlist?list=PLYrj7U4XEstU">Mở playlist trên YouTube ↗</a></p><p><a href="https://www.youtube.com/@chessgunner12/videos">Xem tất cả video dài trên kênh ↗</a></p></section>
+<script>
+(()=>{const root=document.querySelector('#video-dai');if(!root)return;
+const frame=(url,title)=>{const f=document.createElement('iframe');f.src=url;f.title=title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;return f;};
+root.addEventListener('click',e=>{const btn=e.target.closest('button[data-video]');if(!btn||!root.contains(btn)||!/^[a-zA-Z0-9_-]{11}$/.test(btn.dataset.video))return;const el=frame('https://www.youtube-nocookie.com/embed/'+btn.dataset.video+'?autoplay=1',btn.getAttribute('aria-label'));btn.replaceWith(el);el.focus();});
+const details=root.querySelector('.series-player');details.addEventListener('toggle',()=>{if(details.open&&!details.querySelector('iframe'))details.querySelector('.series-screen').append(frame('https://www.youtube-nocookie.com/embed/videoseries?list=PLYrj7U4XEstU','Ván cờ vua lịch sử trọn vẹn'));});
+})();
+</script>
+</section>
 <section class="extra-card"><h2>Shorts giải thế cờ</h2><p>Tập 01: Petrosian thí Hậu. Dừng ở thế xuất phát và tìm nước đi trước khi xem lời giải.</p><figure><iframe src="https://www.youtube-nocookie.com/embed/JUsAGejFC14" title="Petrosian thí Hậu — Thế cờ số 01" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/shorts/JUsAGejFC14">Mở thế cờ số 01 trên YouTube</a></figcaption></figure><a href="https://www.youtube.com/@chessgunner12/shorts">Xem Shorts cờ vua</a></section>
