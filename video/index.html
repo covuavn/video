@@ -7,6 +7,7 @@ sitemap: true
 <p>Chọn bài nhập môn nếu mới học. Nếu đã biết luật, thử một thế cờ rồi xem ván dài để nhận ra đòn chiến thuật được chuẩn bị từ đâu.</p>
 <section class="extra-card"><h2>Học cờ vua từ số 0</h2><p>Cách xếp bàn, đi và ăn quân, phân biệt chiếu bí với hòa hết nước. Bài học dài 2 phút 51 giây.</p>
 <figure><iframe src="https://www.youtube-nocookie.com/embed/Y-i55h9C43o" title="Học cờ vua từ số 0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/shorts/Y-i55h9C43o">Mở bài học trên YouTube</a></figcaption></figure></section>
+<section class="extra-card video-reading" id="doc-cung-video"><h2>Đọc cùng video</h2><p>Năm bài phân tích và hướng dẫn để xem ván kỹ hơn: từ nước thí Xe, thí Hậu tới cách đọc biên bản và ghi chú.</p><ol>{% assign reading = site.posts | where: "video_feature", true | sort: "feature_order" %}{% for post in reading %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}</ol></section>
 <section id="video-dai" aria-labelledby="video-dai-title">
 <h2 id="video-dai-title">Thư viện video dài</h2>
 <p>{{ site.data.long_videos.size }} video dài trong danh mục. Bấm vào một thẻ để mở trình phát; với video chưa công khai, hãy quay lại sau ngày dự kiến.</p>
