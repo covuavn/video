@@ -12,3 +12,8 @@
 .site-footer.closing .closing-brand,.site-footer.closing .closing-links,.site-footer.closing .closing-links nav,.site-footer.closing .closing-base nav{min-width:0}.site-footer.closing .closing-links a,.site-footer.closing .closing-base nav a{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:680px){.guide-toc ol{grid-template-columns:1fr}.guide-toc a{min-height:44px}.guide-content h2,.guide-content details{scroll-margin-block-start:72px}.site-footer.closing .closing-grid>.closing-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px}}
 @media(max-width:330px){.site-footer.closing .closing-grid>.closing-links{grid-template-columns:1fr}.site-footer.closing .closing-base nav{gap:4px 12px}}
+
+/* Journal pages style the main navigation; reset those defaults in the shared footer. */
+.site-footer.closing nav{margin:0;padding:0;justify-content:flex-start}
+.site-footer.closing .closing-links nav{display:block}
+.site-footer.closing .closing-base nav{display:flex}
