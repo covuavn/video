@@ -1,0 +1,12 @@
+---
+layout: blog
+title: Blog Cờ Vua
+description: Học luật cờ vua, phân biệt chiếu bí và hòa hết nước, luyện chiến thuật bằng tiếng Việt.
+sitemap: true
+---
+<p>Từ luật căn bản đến cách tìm nước đi trong một thế cờ. Chọn bài theo điều anh đang muốn luyện.</p>
+<div class="posts">
+{% for post in site.posts %}
+<article class="card"><p class="label">{{ post.topic | escape }}</p><h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2><p>{{ post.description | escape }}</p></article>
+{% endfor %}
+</div>

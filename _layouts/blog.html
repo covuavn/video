@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} | Cờ Vua 3D</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:locale" content="vi_VN">
+<meta name="theme-color" content="#122c25">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#122c25;color:#fbf2dd;font:17px/1.68 system-ui,sans-serif}a{color:#ffe1a1;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffdc97;outline-offset:4px}.wrap{width:min(100% - 36px,800px);margin:auto}header{border-bottom:1px solid #466354}nav{display:flex;justify-content:space-between;gap:16px;padding:13px 0}main{padding:36px 0 20px}h1,h2{font-family:Georgia,serif;line-height:1.16}h1{font-size:clamp(2.15rem,6vw,3.6rem);margin:.3em 0 .55em}h2{font-size:1.5rem}.label{font-size:.76rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:#cbdc98}.posts{display:grid;gap:14px;margin-top:18px}.card{padding:17px 21px;border:1px solid #466354;border-radius:14px;background:#1c3a30}.card h2{margin:.36em 0}.card p{margin:.42em 0}figure{margin:28px 0}iframe{display:block;width:min(100%,267px);aspect-ratio:9/16;border:1px solid #466354;border-radius:12px;background:#081912}figcaption,footer{font-size:.9rem;color:#dedec2}footer{padding:10px 0 36px}code{color:#ffdc97}
+</style>
+</head><body><header><nav class="wrap" aria-label="Điều hướng"><a href="{{ '/' | relative_url }}">♞ Cờ Vua 3D</a><a href="{{ '/blog/' | relative_url }}">Blog Cờ Vua</a></nav></header>
+<main class="wrap">{% if page.topic %}<p class="label">{{ page.topic | escape }}</p>{% endif %}<h1>{{ page.title | escape }}</h1>{{ content }}
+{% if page.video_id %}<figure><iframe src="https://www.youtube-nocookie.com/embed/{{ page.video_id | escape }}" title="{{ page.video_title | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/shorts/{{ page.video_id | escape }}">Mở video trên YouTube</a></figcaption></figure>{% endif %}
+</main><footer class="wrap"><a href="https://www.youtube.com/@chessgunner12">Kênh YouTube Cờ Vua 3D</a></footer></body></html>
