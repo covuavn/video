@@ -1,0 +1,15 @@
+---
+layout: blog
+---
+<div class="guide-document">
+<p class="guide-updated">Cập nhật {{ page.updated_label | escape }}</p>
+<nav class="guide-toc" aria-label="Mục lục trang này">
+<details open><summary>Mục lục</summary>
+<ol>{% for item in page.sections %}<li><a href="#{{ item.id | escape }}">{{ item.label | escape }}</a></li>{% endfor %}</ol>
+</details>
+</nav>
+<div class="guide-content">{{ content }}</div>
+</div>
+<script>
+(()=>{const doc=document.querySelector('.guide-document');if(!doc)return;const openQuestion=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const target=document.getElementById(id);if(target?.tagName==='DETAILS'&&doc.contains(target))target.open=true;};doc.querySelector('.guide-toc').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const target=document.getElementById(a.getAttribute('href').slice(1));if(target?.tagName==='DETAILS')target.open=true;});window.addEventListener('hashchange',openQuestion);openQuestion();})();
+</script>
