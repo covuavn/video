@@ -9,18 +9,39 @@ sitemap: true
 <figure><iframe src="https://www.youtube-nocookie.com/embed/Y-i55h9C43o" title="Học cờ vua từ số 0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><a href="https://www.youtube.com/shorts/Y-i55h9C43o">Mở bài học trên YouTube</a></figcaption></figure></section>
 <section id="video-dai" aria-labelledby="video-dai-title">
 <h2 id="video-dai-title">Thư viện video dài</h2>
-<p>Chọn một ván để xem ngay trên trang. Những tập chưa công khai trên YouTube không xuất hiện thành ô trống.</p>
+<p>{{ site.data.long_videos.size }} video dài trong danh mục. Bấm vào một thẻ để mở trình phát; với video chưa công khai, hãy quay lại sau ngày dự kiến.</p>
 <style>
 .long-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:15px}.long-card{margin:0;display:flex;flex-direction:column}.long-card h3{font-family:Georgia,serif;font-size:1.25rem;line-height:1.22;margin:8px 0 11px}.long-card img,.long-card iframe{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:0;border-radius:9px;background:#091d13}.long-card button{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;position:relative;border-radius:9px}.long-card button:hover span,.long-card button:focus-visible span{background:#eff9c9}.long-card button span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:999px;color:#13281d;background:#d2eb9b;padding:7px 15px;font:700 .92rem system-ui;box-shadow:0 4px 15px #0009;white-space:nowrap}.long-card>a{margin-top:auto}.series-player summary{cursor:pointer;color:#d2eb9b;font-weight:750}.series-player iframe{width:100%;aspect-ratio:16/9;margin-top:12px}
 </style>
 <div class="long-grid">
-{% for video in site.data.long_videos %}
+{% assign ready = site.data.long_videos | where_exp: "video", "video.status != 'scheduled'" | reverse %}
+{% for video in ready %}
 <article class="extra-card long-card">
 <div class="long-screen"><button type="button" data-video="{{ video.id | escape }}" aria-label="Phát: {{ video.title | escape }}"><img src="https://i.ytimg.com/vi/{{ video.id | escape }}/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span aria-hidden="true">▶ Xem ván cờ</span></button></div>
 <h3>{{ video.title | escape }}</h3><a href="https://www.youtube.com/watch?v={{ video.id | escape }}">Mở trên YouTube ↗</a>
 </article>
 {% endfor %}
 </div>
+{% assign planned = site.data.long_videos | where: "status", "scheduled" %}
+{% if planned.size > 0 %}
+<section class="extra-card schedule" aria-labelledby="schedule-heading">
+<h3 id="schedule-heading">Sắp chiếu · {{ planned.size }} video</h3>
+<p>Ngày dưới đây lấy theo lịch đã lưu. Khung phát chỉ xem được sau khi video công khai trên YouTube.</p>
+<style>.schedule .month{border:1px solid #48634e;border-radius:8px;margin:9px 0;background:#14271c}.schedule .month summary{padding:12px;font-weight:750;color:#d7edac;cursor:pointer}.schedule .long-grid{padding:0 11px 11px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.schedule .long-card{margin:0}.schedule .long-card time{font-size:.84rem;color:#c4d6c4}.schedule .placeholder{display:grid;place-items:center;min-height:84px;background:repeating-conic-gradient(#294638 0 25%,#203b2d 0 50%) 0/40px 40px;border-radius:9px}.schedule .long-card h4{font-size:1rem;line-height:1.35;margin:8px 0}.schedule .placeholder span{white-space:normal;width:max-content;max-width:95%;text-align:center}</style>
+{% assign months = "2026-12,2027-01,2027-02" | split: "," %}
+{% for month in months %}
+{% assign month_title = month | split: "-" %}
+<details class="month"{% if forloop.first %} open{% endif %}><summary>Tháng {{ month_title[1] }}/{{ month_title[0] }}</summary><div class="long-grid">
+{% for video in planned %}
+{% assign m = video.date | slice: 0,7 %}
+{% if m == month %}
+<article class="extra-card long-card"><div class="long-screen"><button class="placeholder" type="button" data-video="{{ video.id | escape }}" aria-label="Mở trình phát: {{ video.title | escape }}"><span aria-hidden="true">▷ Mở trình phát</span></button></div><h4>{{ video.title | escape }}</h4><time datetime="{{ video.date | escape }}">Lịch dự kiến: {{ video.date | date: "%d/%m/%Y" }}</time><a href="https://www.youtube.com/watch?v={{ video.id | escape }}">Mở trên YouTube ↗</a></article>
+{% endif %}
+{% endfor %}
+</div></details>
+{% endfor %}
+</section>
+{% endif %}
 <section class="extra-card"><h3>Playlist ván cờ lịch sử trọn vẹn</h3><p>Nội dung trong playlist do YouTube cập nhật. Các tập đã công khai và cho phép nhúng sẽ phát được tại đây.</p><details class="series-player"><summary>Mở trình phát playlist</summary><div class="series-screen"></div></details><p><a href="https://www.youtube.com/playlist?list=PLYrj7U4XEstU">Mở playlist trên YouTube ↗</a></p><p><a href="https://www.youtube.com/@chessgunner12/videos">Xem tất cả video dài trên kênh ↗</a></p></section>
 <script>
 (()=>{const root=document.querySelector('#video-dai');if(!root)return;
